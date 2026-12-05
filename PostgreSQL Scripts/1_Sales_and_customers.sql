@@ -11,7 +11,7 @@ FROM olist_order_items;
 ------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------------------------------
 
--- 2- calculates monthly revenue trends ordered by month DESC -- using CTEs and FILTER function and multiple JOIN 
+-- 2- calculates monthly revenue trends ordered by total monthly revenue DESC -- using CTEs and FILTER function and multiple JOIN
 with monthly_revenues AS (
 select 
     DATE_TRUNC('month', order_purchase_timestamp)::DATE as monthly_date,
@@ -49,7 +49,7 @@ LIMIT 10;
 ------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------------------------------
 
--- 4- calculates total revenue by peyment method and order value + freight value -- using CTEs and JOIN
+-- 4- calculates total revenue and order volume by peyment method -- using CTEs and JOIN
 WITH revenue as (
 SELECT  
     order_id,
@@ -140,7 +140,7 @@ SELECT
 FROM (
     SELECT
         order_id,
-        count(payment_installments) AS installments_count
+        MAX(payment_installments) AS installments_count
     FROM olist_order_payments
     group by order_id
 ) AS order_stats;

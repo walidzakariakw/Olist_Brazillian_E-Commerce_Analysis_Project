@@ -127,3 +127,57 @@ WITH (FORMAT csv, HEADER true, QUOTE '"', ESCAPE '"');
 copy public.olist_geolocation
 From 'D:\Developer\SQL VS\olist data\olist_geolocation_dataset.csv'
 WITH (FORMAT csv, HEADER true, QUOTE '"', ESCAPE '"');
+
+-----------------------------------------------------------------------------------
+SELECT conname, contype
+FROM pg_constraint
+WHERE conrelid = 'olist_customers'::regclass;
+
+SELECT conname, contype
+FROM pg_constraint
+WHERE conrelid = 'olist_order_items'::regclass;
+
+SELECT conname, contype
+FROM pg_constraint
+WHERE conrelid = 'olist_order_payments'::regclass;
+
+SELECT conname, contype
+FROM pg_constraint
+WHERE conrelid = 'olist_order_reviews'::regclass;
+
+SELECT conname, contype
+FROM pg_constraint
+WHERE conrelid = 'olist_orders'::regclass;
+
+SELECT conname, contype
+FROM pg_constraint
+WHERE conrelid = 'olist_products'::regclass;
+
+SELECT conname, contype
+FROM pg_constraint
+WHERE conrelid = 'olist_sellers'::regclass;
+
+---------------------------------------------------------------------
+
+ALTER TABLE olist_customers OWNER TO Postgres;
+
+ALTER TABLE olist_geolocation OWNER TO Postgres;
+
+ALTER TABLE olist_order_items OWNER TO Postgres;
+
+ALTER TABLE olist_order_payments OWNER TO Postgres;
+
+ALTER TABLE olist_order_reviews OWNER TO Postgres;
+
+ALTER TABLE olist_orders OWNER TO Postgres;
+
+ALTER TABLE olist_products OWNER TO Postgres;
+
+ALTER TABLE olist_sellers OWNER TO Postgres;
+
+ALTER TABLE product_category_name_translation OWNER TO Postgres;
+
+
+
+
+
