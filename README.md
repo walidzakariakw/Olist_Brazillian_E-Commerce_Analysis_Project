@@ -7,10 +7,10 @@ The project covers the entire data lifecycle: Data Cleaning in PostgreSQL/Power 
 ![Olist_E-commerce_PowerBI_projrct](Assets/Olist_E-commerce_PowerBI_projrct.gif)
 ------------------------------------------------------------------------------------------------
 ## How to use it?
-- 
-- 
-- 
-
+- Download Olist Brazilian Dataset from the [Kaggle link](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) or [Direct link](https://drive.google.com/file/d/1_FBQZFGraoSSE9kajraGi456AcJ7omxZ/view?usp=sharing).
+- Import the data into PostgreSQL client or through pg_admin 4.
+- Clone the repo or Download the Power BI project from the [link](https://github.com/walidzakariakw/Olist_Brazillian_E-Commerce_Analysis_Project/blob/main/Power%20BI%20Dashboard/).
+- Change the Data source in Power BI advanced editor or the each file first step "Source".
 ------------------------------------------------------------------------------------------------
 ## Tech Stack & Skills Demonstrated
 - **Database & Querying:** PostgreSQL (Advanced SQL, Data Cleaning, Referential Integrity)
@@ -605,6 +605,8 @@ LIMIT 10;
 </details>
 
 ![SQL_revenue_b_top_10_product_category](Assets/product_and_orders/5-SQL_revenue_b_top_10_product_category.png)
+
+![BI_revenue_b_top_10_product_category](Assets/product_and_orders/5-BI_revenue_b_top_10_product_category.png)
 ------------------------------------------------------------------------------------------------
 ## Logistics and sellers
 
@@ -630,6 +632,9 @@ GROUP BY 1;
 ``` 
 </details>
 
+![SQL_late_Delivery_Impact_on_Review_Scores](Assets/logistics_and_sellers/1-SQL_late_Delivery_Impact_on_Review_Scores.png)
+
+![BI_late_Delivery_Impact_on_Review_Scores](Assets/logistics_and_sellers/1-BI_late_Delivery_Impact_on_Review_Scores.png)
 ------------------------------------------------------------------------------------------------
 ### 2- Calculates top 10 late order delivery time with review comment
 Extracts the 10 lowest-rated reviews for delivered orders. It joins the orders and reviews tables and uses a CASE statement to label the delivery status, allowing for an analysis of the most negative customer feedback.
@@ -655,6 +660,7 @@ limit 10;
 ``` 
 </details>
 
+![SQL_top_10_late_order_delivery_time_with_review_comment](Assets/logistics_and_sellers/2-SQL_top_10_late_order_delivery_time_with_review_comment.png)
 ------------------------------------------------------------------------------------------------
 ### 3- Calculates top 10 seller revenue
 Identifies the top 10 highest-performing sellers based on total gross revenue (item price + freight). It joins the sellers and order items tables, calculating both unique order volume and total revenue for each seller, and orders them from highest to lowest.
@@ -676,4 +682,7 @@ LIMIT 10;
 ``` 
 </details>
 
+![SQL_top_10_sellers](Assets/logistics_and_sellers/3-SQL_top_10_sellers.png)
+
+![BI_top_10_sellers](Assets/logistics_and_sellers/3-BI_top_10_sellers.png)
 ------------------------------------------------------------------------------------------------
