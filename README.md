@@ -109,8 +109,8 @@ CREATE TABLE public.olist_order_reviews (
     order_id VARCHAR(255) REFERENCES public.olist_orders(order_id),
     review_score NUMERIC,
     review_comment_title VARCHAR(255),
-    review_comment_message TEXT
-    review_creation_date TIMESTAMP
+    review_comment_message TEXT,
+    review_creation_date TIMESTAMP,
     review_answer_timestamp TIMESTAMP
 );
 
@@ -304,7 +304,7 @@ SELECT
     monthly_date,
     SUM(payment_value) AS Total_monthly_revenue,
     SUM(payment_value) FILTER (WHERE order_status NOT IN ('Canceled', 'Unavailable')) AS active_monthly_revenue,
-    SUM(payment_value) FILTER (WHERE order_status IN ('Canceled', 'Unavailable')) AS Monthly_loses
+    SUM(payment_value) FILTER (WHERE order_status IN ('Canceled', 'Unavailable')) AS Monthly_losses
 FROM monthly_revenues AS m
 INNER JOIN olist_order_payments AS p
 ON m.order_id = p.order_id
@@ -343,14 +343,14 @@ LIMIT 10;
 
 ![BI_top_10_cities_by_customer_count_and_revenue](Assets/Sales_and_customer/3-BI_top_10_cities_by_customer_count_and_revenue.png)
 ------------------------------------------------------------------------------------------------
-### 4- Calculates total revenue and order volume by peyment method using (order items table)
+### 4- Calculates total revenue and order volume by payment method using (order items table)
 Calculates the total revenue and unique order count for each payment method. It utilizes a CTE to pre-aggregate the item and freight prices by order before joining to the payments table, preventing the 'row explosion' that occurs when joining one-to-many tables.
 
 <details>
     <summary><b>Click to view the SQL Code</b></summary>
 
 ```sql
--- calculates total revenue and order volume by peyment method -- using CTEs and JOIN
+-- calculates total revenue and order volume by payment method -- using CTEs and JOIN
 WITH revenue as (
 SELECT  
     order_id,
@@ -374,7 +374,7 @@ ORDER BY total_revenue DESC;
 
 ![BI_total_revenue_by_payment_method](Assets/Sales_and_customer/4-BI_total_revenue_by_payment_method.png)
 ------------------------------------------------------------------------------------------------
-### 5- Calculates total revenue and order volume by peyment method using (order payment table)
+### 5- Calculates total revenue and order volume by payment method using (order payment table)
 Calculates the total order count and actual cash collected (revenue) for each payment method. 
 Unlike previous queries, this utilizes the payment_value column directly from the payments table, 
 which is the most accurate source for net revenue as it automatically accounts for split payments, vouchers, and credit card interest.
@@ -382,7 +382,7 @@ which is the most accurate source for net revenue as it automatically accounts f
     <summary><b>Click to view the SQL Code</b></summary>
 
 ```sql   
--- calculates total revenue by peyment method and payment value
+-- calculates total revenue by payment method and payment value
 SELECT 
     payment_type,
     COUNT(DISTINCT order_id) AS total_orders,
@@ -471,13 +471,13 @@ FROM customer_purchase_count;
 </details>
 
 ------------------------------------------------------------------------------------------------
-### 9- Calcualtes difference between (full payment vs installment) order count
+### 9- Calculates difference between (full payment vs installment) order count
 This query calculates the total number of orders and compares how many used a single payment versus split/installment payments. It uses a subquery to first count the payment records per order, then applies PostgreSQL's FILTER function to categorize them in a single pass.
 <details>
     <summary><b>Click to view the SQL Code</b></summary>
 
 ```sql
--- calcualtes difference between (full payment vs installment) order count -- using FILTER function and using subquery
+-- Calculates difference between (full payment vs installment) order count -- using FILTER function and using subquery
 SELECT
     count(*) AS total_orders,
     count(*) filter (where installments_count = 1) AS full_payment,

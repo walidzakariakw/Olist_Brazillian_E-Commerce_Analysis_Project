@@ -51,8 +51,8 @@ CREATE TABLE public.olist_order_reviews (
     order_id VARCHAR(255) REFERENCES public.olist_orders(order_id),
     review_score NUMERIC,
     review_comment_title VARCHAR(255),
-    review_comment_message TEXT
-    review_creation_date TIMESTAMP
+    review_comment_message TEXT,
+    review_creation_date TIMESTAMP,
     review_answer_timestamp TIMESTAMP
 );
 
