@@ -4,6 +4,7 @@ This project is an end-to-end data analytics solution analyzing 100,000+ orders 
 
 The project covers the entire data lifecycle: Data Cleaning in PostgreSQL/Power Query ➔ Advanced SQL Analysis ➔ Interactive Power BI Dashboarding.
 
+![Olist_E-commerce_PowerBI_projrct](Assets/Olist_E-commerce_PowerBI_projrct.gif)
 ------------------------------------------------------------------------------------------------
 ## How to use it?
 - 
@@ -46,7 +47,7 @@ The project covers the entire data lifecycle: Data Cleaning in PostgreSQL/Power 
 
 The provided SQL script creates the foundational schema for the Olist database, this script models the data into a proper relational database to ensure data integrity and optimize query performance.
 The database schema is fully optimized into a Star Schema. I established strict referential integrity by linking child tables (like order_items and payments) to the central orders and customers tables using Foreign Keys. To prevent duplicate records, I assigned Primary Keys to all dimension tables and utilized a Composite Primary Key (order_id, order_item_id) in the transactional table.
-
+### Olist Data Star Schema
 ![Olist_database_star_schema](Assets/star_schema.png)
 
 <details>
@@ -253,7 +254,7 @@ ALTER TABLE product_category_name_translation OWNER TO Postgres;
 # Data Queries And Insights
 ## Sales and customers
 
-### 1- calculates descriptive statistics max, min, median, stddev and total revenue by orders and freight value
+### 1- Calculates descriptive statistics max, min, median, stddev and total revenue by orders and freight value
 This SQL query provides a descriptive statistical summary of total order item revenue (calculated as price + freight_value). 
 It utilizes standard aggregate functions to calculate the total sum, average, minimum, maximum, and population standard deviation (stddev_pop) to understand price variance. Crucially, it leverages the advanced percentile_cont(0.5) function to calculate the median price. Using the median alongside the average is a best practice in e-commerce analysis, as it provides a more accurate representation of typical customer spending without being skewed by extreme price outliers.
 <details>
@@ -272,6 +273,9 @@ FROM olist_order_items;
 ```
 </details>
 
+![SQL_descriptive_statistics](Assets/Sales_and_customer/1-SQL_descriptive_statistics.png)
+
+![BI_descriptive_statistics](Assets/Sales_and_customer/1-BI_descriptive_statistics.jpg)
 ------------------------------------------------------------------------------------------------
 ### 2- Calculates monthly revenue trends ordered by total monthly revenue
 Aggregates monthly revenue trends, utilizing the FILTER function to dynamically separate total revenue from active revenue and lost revenue by month.
@@ -308,6 +312,9 @@ ORDER BY Total_monthly_revenue DESC
 ```
 </details>
 
+![SQL_monthly_revenue](Assets/Sales_and_customer/2-SQL_monthly_revenue.jpg)
+
+![BI_monthly_revenue](Assets/Sales_and_customer/2-BI_monthly_revenue.png)
 ------------------------------------------------------------------------------------------------
 ### 3- Calculates top 10 cities by customer count and revenue
 This query performs a geographic analysis to find the highest-performing markets. By joining the orders, customers, and payments tables, it aggregates total revenue and unique order counts by city. A critical technical detail is the use of COUNT(DISTINCT o.order_id) rather than a standard count, which ensures accurate order volumes despite the 'row explosion' that occurs when joining one-to-many payment records.
@@ -330,6 +337,9 @@ LIMIT 10;
 ```
 </details>
 
+![SQL_top_10_cities_by_customer_count_and_revenue](Assets/Sales_and_customer/3-SQL_top_10_cities_by_customer_count_and_revenue.png)
+
+![BI_top_10_cities_by_customer_count_and_revenue](Assets/Sales_and_customer/3-BI_top_10_cities_by_customer_count_and_revenue.png)
 ------------------------------------------------------------------------------------------------
 ### 4- Calculates total revenue and order volume by peyment method using (order items table)
 Calculates the total revenue and unique order count for each payment method. It utilizes a CTE to pre-aggregate the item and freight prices by order before joining to the payments table, preventing the 'row explosion' that occurs when joining one-to-many tables.
@@ -358,6 +368,9 @@ ORDER BY total_revenue DESC;
 ```
 </details>
 
+![SQL_total_revenue_by_payment_method.png](Assets/Sales_and_customer/4-SQL_total_revenue_by_payment_method.png)
+
+![BI_total_revenue_by_payment_method](Assets/Sales_and_customer/4-BI_total_revenue_by_payment_method.png)
 ------------------------------------------------------------------------------------------------
 ### 5- Calculates total revenue and order volume by peyment method using (order payment table)
 Calculates the total order count and actual cash collected (revenue) for each payment method. 
@@ -402,6 +415,9 @@ limit 10;
 ```
 </details>
 
+![SQL_top_10_customers-by_order_count_and_total_payment](Assets/Sales_and_customer/6-SQL_top_10_customers-by_order_count_and_total_payment.png)
+
+![BI_top_10_customers-by_order_count_and_total_payment](Assets/Sales_and_customer/6-BI_top_10_customers-by_order_count_and_total_payment.png)
 ------------------------------------------------------------------------------------------------
 ### 7- Calculates difference between (repeat customers vs one time buyer) order count using FILTER function
 Calculates the overall customer retention rate by comparing one-time buyers to repeat customers. It uses a CTE to count the number of orders per unique customer, then applies PostgreSQL's FILTER function to categorize them into distinct groups in a single pass.
@@ -425,6 +441,10 @@ FROM customer_purchase_count;
 ```
 </details>
 
+
+![SQL_difference_between_(repeat_customers_vs_one_time_buyer)](Assets/Sales_and_customer/7-SQL_difference_between_(repeat_customers_vs_one_time_buyer).png)
+
+![BI_difference_between_(repeat_customers_vs_one_time_buyer)](Assets/Sales_and_customer/7-BI_difference_between_(repeat_customers_vs_one_time_buyer).png)
 ------------------------------------------------------------------------------------------------
 ### 8- Calculates difference between (repeat customers vs one time buyer) order count using CASE function
 Calculates the overall customer retention rate by comparing one-time buyers to repeat customers. It uses a CTE to count the number of orders per unique customer, then applies PostgreSQL's CASE function to categorize them into distinct groups in a single pass.
@@ -470,6 +490,10 @@ FROM (
 ```
 </details>
 
+
+![SQL_full_payment_vs_installment)](Assets/Sales_and_customer/9-SQL_full_payment_vs_installment.png)
+
+![BI_full_payment_vs_installment)](Assets/Sales_and_customer/9-BI_full_payment_vs_installment.png)
 ------------------------------------------------------------------------------------------------
 ## Product and orders
 
@@ -489,6 +513,9 @@ FROM olist_orders;
 ```
 </details>
 
+![SQL_AVG_orders_times](Assets/product_and_orders/1-SQL_AVG_orders_times.png)
+
+![BI_AVG_orders_times)](Assets/product_and_orders/1-BI_AVG_orders_times.png)
 ------------------------------------------------------------------------------------------------
 ### 2- Calculates difference between (approved orders vs declined orders) by order count and total revenue
 Compares successful (approved) versus failed (canceled/unavailable) orders by calculating both the unique order count and the total revenue for each category. It uses INNER JOIN to connect orders with payments, and PostgreSQL's FILTER function to pivot the results side-by-side.
@@ -508,6 +535,9 @@ ON o.order_id = p.order_id;
 ```
 </details>
 
+![SQL_approved_vs_canceled](Assets/product_and_orders/2-SQL_approved_vs_canceled.png)
+
+![BI_approved_vs_canceled](Assets/product_and_orders/2-BI_approved_vs_canceled.png)
 ------------------------------------------------------------------------------------------------
 ### 3- Calculates order count and total revenue by order status
 Calculates the total order volume and revenue for each order status category (e.g., Delivered, Shipped, Canceled). It joins the orders and payments tables and uses COUNT(DISTINCT) to accurately count unique orders without duplicating them based on multiple payment records.
@@ -528,6 +558,9 @@ ORDER BY order_value DESC;
 ```
 </details>
 
+![SQL_orders_count_by_order_status](Assets/product_and_orders/3-SQL_orders_count_by_order_status.png)
+
+![BI_orders_count_by_order_status](Assets/product_and_orders/3-BI_orders_count_by_order_status.png)
 ------------------------------------------------------------------------------------------------
 ### 4- Calculate top 10 selling product category
 Identifies the top 10 best-selling product categories based on the number of unique orders. It joins the products and order items tables, groups the results by the English category name, and orders them from highest to lowest demand.
@@ -548,6 +581,9 @@ LIMIT 10;
 ``` 
 </details>
 
+![SQL_top_10_selling_product_category](Assets/product_and_orders/4-SQL_top_10_selling_product_category.png)
+
+![BI_top_10_selling_product_category](Assets/product_and_orders/4-BI_top_10_selling_product_category.png)
 ------------------------------------------------------------------------------------------------
 ### 5- Calculate revenue by top 10 product category
 Identifies the top 10 product categories by total revenue. It joins the product and order item tables, calculates the sum of the item price and freight value, and ranks the categories from highest to lowest gross revenue.
@@ -568,6 +604,7 @@ LIMIT 10;
 ``` 
 </details>
 
+![SQL_revenue_b_top_10_product_category](Assets/product_and_orders/5-SQL_revenue_b_top_10_product_category.png)
 ------------------------------------------------------------------------------------------------
 ## Logistics and sellers
 
@@ -619,7 +656,7 @@ limit 10;
 </details>
 
 ------------------------------------------------------------------------------------------------
-### 3- calculates top 10 seller revenue
+### 3- Calculates top 10 seller revenue
 Identifies the top 10 highest-performing sellers based on total gross revenue (item price + freight). It joins the sellers and order items tables, calculating both unique order volume and total revenue for each seller, and orders them from highest to lowest.
 <details>
     <summary><b>Click to view the SQL Code</b></summary>
