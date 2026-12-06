@@ -28,8 +28,10 @@ The project covers the entire data lifecycle: Data Cleaning in PostgreSQL/Power 
 *   **The Business Insight:** The platform has a severe customer retention issue. While they are successfully acquiring new customers, they are failing to bring them back. Implementing loyalty programs, targeted email marketing for second purchases, or subscription models could drastically increase lifetime value (LTV) without the high cost of acquiring new users.
 
 ### 2. Credit Cards & Installments Drive the Economy
-*   **The Data:** On the "Sales and Customers" page, **Credit Cards account for $12.6M** of the total $15.8M revenue. Furthermore, the "Full Payment vs Installment" visual shows that **Installments (103.89K)** are used twice as much as Full Payments (52.55K).
-*   **The Business Insight:** Brazilian consumers heavily rely on credit and installment plans (parcelamento). To maximize conversion rates, the checkout process must continue to prioritize and offer flexible credit card installment options. Any disruption to credit card processing would devastate revenue.
+
+* **The Data:** On the "Sales and Customers" page, Credit Cards account for $12.6M** of the total **$15.8M revenue. Furthermore, the payment behavior is almost evenly split: 51K orders were paid in installments, compared to 48K orders paid in full.
+
+* **The Business Insight:** Brazilian consumers heavily rely on credit and installment plans (parcelamento). Because nearly half of all transactions use installments, offering flexible payment terms is not just a bonus—it is a core requirement for the business. To maintain high conversion rates, the checkout process must prioritize seamless credit card processing and offer flexible installment options. Any disruption to this system would put roughly half of the company's transaction volume at risk.
 
 ### 3. Logistics Performance is Strong (But Still Room to Improve)
 *   **The Data:** On the "Logistics and Sellers" page, **91.89% (88.65K)** of orders are delivered on time, while only **8.11% (7.83K)** are late. The average delivery time is **9 days, 7 hours**.
