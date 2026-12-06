@@ -10,7 +10,7 @@ The project covers the entire data lifecycle: Data Cleaning in PostgreSQL/Power 
 - Download Olist Brazilian Dataset from the [Kaggle link](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) or [Direct link](https://drive.google.com/file/d/1_FBQZFGraoSSE9kajraGi456AcJ7omxZ/view?usp=sharing).
 - Import the data into PostgreSQL client or through pg_admin 4.
 - Clone the repo or Download the Power BI project from the [link](https://github.com/walidzakariakw/Olist_Brazillian_E-Commerce_Analysis_Project/blob/main/Power%20BI%20Dashboard/).
-- Change the Data source in Power BI advanced editor or the each file first step "Source".
+- Change the Data source in Power BI "Data source settings" or the each file first step "Source" in Power Query.
 ------------------------------------------------------------------------------------------------
 ## Tech Stack & Skills Demonstrated
 - **Database & Querying:** PostgreSQL (Advanced SQL, Data Cleaning, Referential Integrity)
@@ -254,7 +254,7 @@ ALTER TABLE product_category_name_translation OWNER TO Postgres;
 # Data Queries And Insights
 ## Sales and customers
 
-### 1- Calculates descriptive statistics max, min, median, stddev and total revenue by orders and freight value
+### 1- Calculates descriptive statistics max, min, median, stddev and total revenue by orders value
 This SQL query provides a descriptive statistical summary of total order item revenue (calculated as price + freight_value). 
 It utilizes standard aggregate functions to calculate the total sum, average, minimum, maximum, and population standard deviation (stddev_pop) to understand price variance. Crucially, it leverages the advanced percentile_cont(0.5) function to calculate the median price. Using the median alongside the average is a best practice in e-commerce analysis, as it provides a more accurate representation of typical customer spending without being skewed by extreme price outliers.
 <details>
