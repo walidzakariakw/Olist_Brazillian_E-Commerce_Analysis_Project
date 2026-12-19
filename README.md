@@ -12,6 +12,10 @@ The project covers the entire data lifecycle: Data Cleaning in PostgreSQL/Power 
 - Clone the repo or Download the Power BI project from the [link](https://github.com/walidzakariakw/Olist_Brazillian_E-Commerce_Analysis_Project/blob/main/Power%20BI%20Dashboard/).
 - Change the Data source in Power BI "Data source settings" or the each file first step "Source" in Power Query.
 ------------------------------------------------------------------------------------------------
+## For Dynamic Olist Brazilian cohort anaylsis
+[Please check the link to get to dynamic cohort analysis for Olist Brazilian E-Commerce](https://github.com/walidzakariakw/Olist_Brazillian_E-Commerce_Analysis_Project)
+
+------------------------------------------------------------------------------------------------
 ## Tech Stack & Skills Demonstrated
 - **Database & Querying:** PostgreSQL (Advanced SQL, Data Cleaning, Referential Integrity)
 
